@@ -1,2 +1,6 @@
-const { mkdirSync: ensureDir, writeFileSync: emit } = await import("node:fs"); const outFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; const forecastLine = "BTC: $50,900 at 21:00 WIB, 5 Dec 2026. Dec 3's record liquidation washout and spot-ETF outflows pinned price just above round-number support, sellers capping each bounce. An oversold drift into a support retest, not a reversal; reclaiming the day-open resistance flips it.";
-ensureDir(outFolder, { recursive: true }); emit(outFolder + "/entry.txt", forecastLine + "\n");
+import { mkdirSync, writeFileSync } from "node:fs";
+const call =
+  "BTC $47,300 at 21:00 WIB. The $42,000 wick swept the last sell-side liquidity and flushed overleveraged longs, leaving daily RSI near 14; with sellers exhausted, price retraces half the $52,700 to $42,000 flush into the $46k-$50.5k gap. A 4h close below $42,000 voids it.";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, call, "utf8");
